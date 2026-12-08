@@ -1,14 +1,11 @@
-/* Small, dependency-free controls shared by both pages. */
 const menuButton = document.querySelector('.menu-button');
 const navigation = document.querySelector('.primary-nav');
 
 if (menuButton && navigation) {
   const setMenuOpen = (isOpen) => {
     menuButton.setAttribute('aria-expanded', String(isOpen));
-    const menuLabel = menuButton.querySelector('.sr-only');
-    if (menuLabel) {
-      menuLabel.textContent = isOpen ? 'Close navigation' : 'Open navigation';
-    }
+    menuButton.querySelector('.sr-only').textContent =
+      isOpen ? 'Close navigation' : 'Open navigation';
     navigation.classList.toggle('is-open', isOpen);
     document.body.classList.toggle('menu-is-open', isOpen);
   };
@@ -29,27 +26,12 @@ if (menuButton && navigation) {
     }
   });
 
-  document.addEventListener('click', (event) => {
-    if (
-      menuButton.getAttribute('aria-expanded') === 'true'
-      && !menuButton.contains(event.target)
-      && !navigation.contains(event.target)
-    ) {
-      setMenuOpen(false);
-    }
-  });
-
   const desktopQuery = window.matchMedia('(min-width: 768px)');
-  const closeMenuOnDesktop = (event) => {
+  desktopQuery.addEventListener('change', (event) => {
     if (event.matches) {
       setMenuOpen(false);
     }
-  };
-  if (typeof desktopQuery.addEventListener === 'function') {
-    desktopQuery.addEventListener('change', closeMenuOnDesktop);
-  } else {
-    desktopQuery.addListener(closeMenuOnDesktop);
-  }
+  });
 }
 
 document.querySelectorAll('[data-current-year]').forEach((element) => {
