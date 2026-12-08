@@ -20,15 +20,13 @@ Check the home and about pages at 360px, 768px, and 1280px or wider. Test keyboa
 ### Deploy
 
 - **Vercel or Netlify:** set `cultureboat/` as the project root and publish directory.
-- **GitHub Pages:** configure a Pages workflow to publish the contents of `cultureboat/`.
+- **GitHub Pages:** the `Deploy Cultre Boat website` workflow publishes `cultureboat/` on pushes to `main`. In the repository settings, set **Pages > Build and deployment > Source** to **GitHub Actions**. The project URL will be `https://abhinandanmaurya10-art.github.io/Culture-Boat/` after a successful deployment.
 
 Artwork is stored locally in `cultureboat/assets/`.
 
 ## Brewbox Shopify theme
 
-The Shopify theme is in `shopify-brewbox/`. It includes the storefront, product and collection templates, cart, search page, newsletter signup, and a three-product box builder.
-
-This is a custom theme, not a Dawn-based theme. If a project brief requires Dawn, the theme must be adapted or rebuilt on Dawn before delivery.
+The Shopify theme is in `shopify-brewbox/` and is based on Shopify Dawn 16.2.0. It uses Dawn's responsive header, mobile navigation, search, product/collection pages, and newsletter components, with Brewbox branding and a custom three-product box builder/cart grouping. Shopify's Dawn license is included in `shopify-brewbox/LICENSE.md`.
 
 ### Preview locally
 
@@ -53,11 +51,11 @@ Run Shopify's theme checks from the repository root:
 shopify theme check --path .\shopify-brewbox
 ```
 
-### Configure the box builder
+### Store setup and box builder
 
-1. Add test products to a Shopify collection and select that collection in the **Build your box** section settings.
+1. In the Shopify admin, set the store name to **Brewbox Tea Co.**, add test tea products, and create a collection for box products.
 2. Create a page with the handle `build-your-box` and assign the `build-your-box` page template.
-3. Add the page to the store navigation.
-4. Test selecting three available products, adding the grouped box to the cart, and removing the full box.
+3. In the theme editor, select the box-products collection in the **Build your box** section. Add the page to the store navigation.
+4. Test selecting three available products, adding the box in one action, confirming the cart groups the products together, and removing the full box.
 
-Store credentials and a deployed Shopify store are not included in this repository.
+Store product data, access credentials, and a password-protected preview are not included in this repository. Do not commit credentials or store passwords.

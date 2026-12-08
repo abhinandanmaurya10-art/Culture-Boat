@@ -4,7 +4,7 @@
 
     {% if cart.item_count == 0 %}
       <p>Your cart is waiting for something lovely.</p>
-      <a class="button button-primary" href="{{ routes.all_products_collection_url }}">Shop tea</a>
+      <a class="button button--primary" href="{{ routes.all_products_collection_url }}">Shop tea</a>
     {% else %}
       <form action="{{ routes.cart_url }}" method="post" id="CartForm">
         <div class="cart-list">
@@ -43,7 +43,7 @@
           <button class="text-link" type="submit" name="update">Update cart</button>
           <div class="cart-total">
             <p>Subtotal <strong>{{ cart.total_price | money }}</strong></p>
-            <button class="button button-primary" type="submit" name="checkout">Check out</button>
+            <button class="button button--primary" type="submit" name="checkout">Check out</button>
           </div>
         </div>
       </form>

@@ -1,0 +1,45 @@
+<section class="brewbox-hero">
+  <div class="page-width brewbox-hero__inner">
+    <div class="brewbox-hero__copy">
+      <p class="brewbox-hero__eyebrow">{{ section.settings.kicker | escape }}</p>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <p class="brewbox-hero__text">{{ section.settings.text | escape }}</p>
+      <div class="brewbox-hero__actions">
+        {% assign build_box_link = section.settings.button_link | default: '/pages/build-your-box' %}
+        <a class="button button--primary" href="{{ build_box_link }}">
+          {{ section.settings.button_label | escape }}
+        </a>
+        <a class="button button--secondary" href="{{ routes.all_products_collection_url }}">
+          {{ section.settings.secondary_label | escape }}
+        </a>
+      </div>
+    </div>
+    <div class="brewbox-hero__art" aria-hidden="true">
+      <span class="brewbox-hero__sun"></span>
+      <span class="brewbox-hero__steam brewbox-hero__steam--one"></span>
+      <span class="brewbox-hero__steam brewbox-hero__steam--two"></span>
+      <span class="brewbox-hero__steam brewbox-hero__steam--three"></span>
+      <div class="brewbox-hero__saucer"></div>
+      <div class="brewbox-hero__cup">
+        <span class="brewbox-hero__tea"></span>
+        <span class="brewbox-hero__leaf">✳</span>
+        <span class="brewbox-hero__label">Brewbox<br><small>Tea Co.</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brewbox hero",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Kicker","default":"Small moments, beautifully brewed"},
+    {"type":"text","id":"heading","label":"Heading","default":"Tea for the pace you choose."},
+    {"type":"textarea","id":"text","label":"Text","default":"Thoughtfully blended loose-leaf teas for slower mornings, longer conversations, and everything between."},
+    {"type":"text","id":"button_label","label":"Primary button label","default":"Build your box"},
+    {"type":"url","id":"button_link","label":"Primary button link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button label","default":"Shop all teas"}
+  ],
+  "presets": [{"name":"Brewbox hero"}]
+}
+{% endschema %}
