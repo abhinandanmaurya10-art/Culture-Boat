@@ -1,0 +1,46 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ content_for_header }}
+    {{ 'brewbox.css' | asset_url | stylesheet_tag }}
+    {% style %}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+      :root {
+        /* INTERVIEW EDIT: Theme editor settings below control the site palette and type. */
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+        --color-background: {{ settings.color_background }};
+        --color-text: {{ settings.color_text }};
+        --green: var(--color-primary);
+        --green-deep: color-mix(in srgb, var(--color-primary) 82%, #000);
+        --gold: var(--color-secondary);
+        --cream: var(--color-background);
+        --ink: var(--color-text);
+        --font-heading-family: "{{ settings.type_heading_font.family }}", {{ settings.type_heading_font.fallback_families }};
+        --font-body-family: "{{ settings.type_body_font.family }}", {{ settings.type_body_font.fallback_families }};
+      }
+    {% endstyle %}
+    {{ 'custom.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'brewbox.js' | asset_url }}" defer></script>
+  </head>
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

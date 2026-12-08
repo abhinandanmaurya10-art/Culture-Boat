@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_primary": "#2F5D50",
+    "color_secondary": "#E9A23B",
+    "color_background": "#FAF6EF",
+    "color_text": "#2B2B2B",
+    "type_heading_font": "playfair_display_n4",
+    "type_body_font": "inter_n4"
+  }
+}

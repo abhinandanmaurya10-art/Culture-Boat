@@ -1,0 +1,48 @@
+<header class="site-header">
+  <div class="header-inner page-width">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 180 | image_tag: class: 'brand-logo', loading: 'eager' }}
+      {% else %}
+        <span class="brand-mark">B</span>
+        <span>Brewbox <small>Tea Co.</small></span>
+      {% endif %}
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="PrimaryNavigation" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav id="PrimaryNavigation" class="primary-nav" aria-label="Primary">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a class="search-link" href="{{ routes.search_url }}" aria-label="Search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="search-label">Search</span>
+      </a>
+      <a href="{{ routes.cart_url }}" class="cart-link" aria-label="Cart">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/>
+        </svg>
+        <span id="CartCount" class="cart-count" aria-live="polite" aria-atomic="true">
+          {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {"type":"image_picker","id":"logo","label":"Logo"},
+    {"type":"link_list","id":"menu","label":"Menu","default":"main-menu"}
+  ]
+}
+{% endschema %}

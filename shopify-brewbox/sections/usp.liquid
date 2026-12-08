@@ -1,0 +1,36 @@
+<section class="usp-section">
+  <div class="page-width">
+    <div class="usp-grid">
+      {% for block in section.blocks %}
+        <article class="usp-item" {{ block.shopify_attributes }}>
+          {% if block.settings.icon != blank %}
+            <span class="usp-icon" aria-hidden="true">{{ block.settings.icon }}</span>
+          {% endif %}
+          <h2>{{ block.settings.heading }}</h2>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tea promises",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "Promise",
+      "settings": [
+        {"type":"text","id":"icon","label":"Icon","default":"✳"},
+        {"type":"text","id":"heading","label":"Heading","default":"A thoughtful little ritual"},
+        {"type":"textarea","id":"text","label":"Text","default":"Carefully blended tea for everyday moments."}
+      ]
+    }
+  ],
+  "presets": [
+    {"name":"Tea promises","blocks":[{"type":"usp"},{"type":"usp"},{"type":"usp"}]}
+  ]
+}
+{% endschema %}

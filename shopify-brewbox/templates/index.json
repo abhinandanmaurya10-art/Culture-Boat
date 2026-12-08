@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {"type": "hero", "settings": {
+      "kicker": "Small moments, beautifully brewed",
+      "heading": "Tea for the pace you choose.",
+      "text": "Thoughtfully blended loose-leaf teas for slower mornings, longer conversations and everything between.",
+      "button_label": "Build your box",
+      "button_link": "/pages/build-your-box"
+    }},
+    "featured": {"type": "featured-collection", "settings": {
+      "kicker": "Fresh from the pantry",
+      "heading": "Find your daily ritual",
+      "products_to_show": 4
+    }},
+    "story": {"type": "story", "settings": {}},
+    "usp": {"type": "usp", "blocks": {
+      "quality": {"type": "usp", "settings": {"icon": "✳", "heading": "Leaves worth lingering over", "text": "Thoughtfully sourced, always full of character."}},
+      "blended": {"type": "usp", "settings": {"icon": "☼", "heading": "Blended with intention", "text": "Balanced blends for however your day unfolds."}},
+      "ritual": {"type": "usp", "settings": {"icon": "♡", "heading": "A little time for you", "text": "Good tea makes an everyday moment feel special."}}
+    }, "block_order": ["quality", "blended", "ritual"], "settings": {}},
+    "newsletter": {"type": "newsletter", "settings": {}}
+  },
+  "order": ["hero", "featured", "usp", "story", "newsletter"]
+}

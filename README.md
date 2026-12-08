@@ -1,36 +1,63 @@
-# Cultre Boat redesign
+# Culture Boat Projects
 
-A two-page, static HTML/CSS/JavaScript redesign of the Cultre Boat home and about pages. It has no framework, build step or external dependencies.
+This repository contains two independent projects:
 
-## Run locally
+- `cultureboat/` - the static Cultre Boat marketing website.
+- `shopify-brewbox/` - the Brewbox Shopify storefront theme.
 
-Open `index.html` in a modern browser. For the most realistic local testing, use the VS Code **Live Server** extension or run `npx serve .` from this folder, then visit the URL it prints.
+The projects have separate assets and do not share build steps or runtime dependencies.
 
-Test the pages at 360px, 768px and 1280px+ widths. Check keyboard navigation with `Tab`, open/close the mobile menu, and test the email CTAs.
+## Cultre Boat website
 
-## Deploy
+The static website is built with HTML, CSS, and JavaScript. It has no framework, build step, or external dependencies.
 
-### Vercel
+### Run locally
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, select **Add New → Project** and import the repository.
-3. Leave the framework preset as **Other** and leave the build command blank.
-4. Deploy. Vercel will serve `index.html` automatically.
+Open `cultureboat/index.html` in a browser, or use VS Code Live Server and serve that folder. To serve the repository root with `npx serve .`, open `/cultureboat/` in the browser.
 
-### Netlify
+Check the home and about pages at 360px, 768px, and 1280px or wider. Test keyboard navigation, the mobile menu, and the email links.
 
-1. Push the folder to GitHub.
-2. In Netlify, select **Add new site → Import an existing project**.
-3. Choose the repository; leave build command and publish directory blank.
-4. Deploy.
+### Deploy
 
-### GitHub Pages
+- **Vercel or Netlify:** set `cultureboat/` as the project root and publish directory.
+- **GitHub Pages:** configure a Pages workflow to publish the contents of `cultureboat/`.
 
-1. Push the files to a GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
-4. Save and wait for the Pages URL to appear.
+Artwork is stored locally in `cultureboat/assets/`.
 
-## Notes
+## Brewbox Shopify theme
 
-Artwork is local SVG, keeping the site light and avoiding third-party image requests. Replace these files in `assets/` with licensed production photography if supplied by the client.
+The Shopify theme is in `shopify-brewbox/`. It includes the storefront, product and collection templates, cart, search page, newsletter signup, and a three-product box builder.
+
+This is a custom theme, not a Dawn-based theme. If a project brief requires Dawn, the theme must be adapted or rebuilt on Dawn before delivery.
+
+### Preview locally
+
+Prerequisites: Node.js and the Shopify CLI. Install the CLI if needed:
+
+```powershell
+npm install -g @shopify/cli@latest
+```
+
+From the repository root in PowerShell, sign in and start the development preview:
+
+```powershell
+shopify auth login
+shopify theme dev --path .\shopify-brewbox --store your-store.myshopify.com
+```
+
+Replace `your-store.myshopify.com` with the store's actual Shopify-managed domain from **Shopify Admin > Settings > Domains**. The account used to sign in must have access to that store. Keep the command running to use the preview and live-reload local theme changes.
+
+Run Shopify's theme checks from the repository root:
+
+```powershell
+shopify theme check --path .\shopify-brewbox
+```
+
+### Configure the box builder
+
+1. Add test products to a Shopify collection and select that collection in the **Build your box** section settings.
+2. Create a page with the handle `build-your-box` and assign the `build-your-box` page template.
+3. Add the page to the store navigation.
+4. Test selecting three available products, adding the grouped box to the cart, and removing the full box.
+
+Store credentials and a deployed Shopify store are not included in this repository.

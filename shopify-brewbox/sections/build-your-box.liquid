@@ -1,0 +1,93 @@
+<section
+  class="build-box-section"
+  data-build-box
+  data-box-size="{{ section.settings.box_size }}"
+>
+  <div class="page-width">
+    <header class="build-box-heading">
+      <p class="eyebrow">Make it yours</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.subheading }}</p>
+    </header>
+
+    {% assign box_collection = section.settings.collection | default: collections['box-items'] %}
+    {% if box_collection != blank and box_collection.products_count > 0 %}
+      <div class="build-box-grid">
+        {% for product in box_collection.products %}
+          {% assign selected_variant = product.selected_or_first_available_variant | default: product.variants.first %}
+          <article class="build-box-card">
+            <button
+              class="build-box-product"
+              type="button"
+              data-box-item
+              data-available="{{ product.available }}"
+              aria-pressed="false"
+              aria-label="Select {{ product.title | escape }}"
+              {% unless product.available %}disabled{% endunless %}
+            >
+              <span class="build-box-check" aria-hidden="true">✓</span>
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+              {% endif %}
+              <span class="build-box-product-info">
+                <span class="build-box-product-title">{{ product.title }}</span>
+                <span class="build-box-product-price">{{ selected_variant.price | money }}</span>
+              </span>
+            </button>
+
+            {% if product.variants.size > 1 %}
+              <label class="visually-hidden" for="BoxVariant-{{ section.id }}-{{ product.id }}">
+                Choose a variant for {{ product.title }}
+              </label>
+              <select
+                id="BoxVariant-{{ section.id }}-{{ product.id }}"
+                class="build-box-variant"
+                data-box-variant
+                {% unless product.available %}disabled{% endunless %}
+              >
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}" data-price-cents="{{ variant.price }}" {% unless variant.available %}disabled{% endunless %} {% if variant.id == selected_variant.id %}selected{% endif %}>
+                    {{ variant.title }}{% unless variant.available %} — Sold out{% endunless %}
+                  </option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input type="hidden" data-box-variant value="{{ selected_variant.id }}" data-price-cents="{{ selected_variant.price }}" {% unless product.available %}disabled{% endunless %}>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="build-box-empty">Our box collection is being prepared. Please check back soon.</p>
+    {% endif %}
+
+    <div class="build-box-tray">
+      <div class="build-box-tray-heading">
+        <h2>Your box</h2>
+        <p data-box-progress aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <ul class="build-box-summary" data-box-summary aria-label="Selected teas"></ul>
+      <p class="build-box-total">Box total <strong data-box-total>{{ 0 | money }}</strong></p>
+      <button class="button button-primary build-box-submit" type="button" data-box-submit disabled>
+        {{ section.settings.button_label }}
+      </button>
+      <p class="build-box-status" data-box-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'build-box.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Build your box",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Build your own tea box"},
+    {"type":"textarea","id":"subheading","label":"Subheading","default":"Choose your favourite blends and make a box that feels like you."},
+    {"type":"collection","id":"collection","label":"Box products"},
+    {"type":"number","id":"box_size","label":"Box size","default":3,"min":1,"max":12},
+    {"type":"text","id":"button_label","label":"Button label","default":"Add box to cart"}
+  ],
+  "presets": [{"name":"Build your box"}]
+}
+{% endschema %}

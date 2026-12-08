@@ -1,0 +1,63 @@
+<section class="cart-section">
+  <div class="page-width">
+    <h1>Your cart</h1>
+
+    {% if cart.item_count == 0 %}
+      <p>Your cart is waiting for something lovely.</p>
+      <a class="button button-primary" href="{{ routes.all_products_collection_url }}">Shop tea</a>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" id="CartForm">
+        <div class="cart-list">
+          {% assign rendered_box_ids = '|' %}
+          {% for item in cart.items %}
+            {% assign box_id = item.properties._box_id %}
+            {% if box_id != blank %}
+              {% capture box_marker %}|{{ box_id }}|{% endcapture %}
+              {% unless rendered_box_ids contains box_marker %}
+                {% assign rendered_box_ids = rendered_box_ids | append: box_marker %}
+                {% render 'box-group', box_id: box_id %}
+              {% endunless %}
+            {% else %}
+              <article class="cart-line">
+                <a class="cart-line-image" href="{{ item.url }}">
+                  {% if item.image %}
+                    {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+                  {% endif %}
+                </a>
+                <div class="cart-line-details">
+                  <h2><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+                  {% unless item.variant.title == 'Default Title' %}
+                    <p>{{ item.variant.title }}</p>
+                  {% endunless %}
+                  <label for="CartQuantity-{{ forloop.index }}">Quantity</label>
+                  <input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                  <a class="cart-remove-link" href="{{ item.url_to_remove }}">Remove</a>
+                </div>
+                <p class="cart-line-price">{{ item.final_line_price | money }}</p>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="cart-actions">
+          <button class="text-link" type="submit" name="update">Update cart</button>
+          <div class="cart-total">
+            <p>Subtotal <strong>{{ cart.total_price | money }}</strong></p>
+            <button class="button button-primary" type="submit" name="checkout">Check out</button>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+
+    <p class="cart-status" data-cart-message role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script src="{{ 'box-cart.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

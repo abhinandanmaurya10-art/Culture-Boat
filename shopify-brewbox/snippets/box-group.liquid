@@ -1,0 +1,36 @@
+{% assign box_total = 0 %}
+<article class="box-cart-card">
+  <div class="box-cart-heading">
+    <div>
+      <p class="eyebrow">Brewbox Tea Co.</p>
+      <h2>Your custom box</h2>
+    </div>
+    <span class="box-cart-icon" aria-hidden="true">B</span>
+  </div>
+
+  <ul class="box-cart-items">
+    {% for box_item in cart.items %}
+      {% if box_item.properties._box_id == box_id %}
+        {% assign box_total = box_total | plus: box_item.final_line_price %}
+        <li class="box-cart-item">
+          {% if box_item.image %}
+            {{ box_item.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: box_item.product.title }}
+          {% endif %}
+          <div>
+            <h3>{{ box_item.product.title }}</h3>
+            {% unless box_item.variant.title == 'Default Title' %}
+              <p>{{ box_item.variant.title }}</p>
+            {% endunless %}
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+
+  <div class="box-cart-footer">
+    <p>Box total <strong>{{ box_total | money }}</strong></p>
+    <button class="cart-remove-box" type="button" data-remove-box="{{ box_id | escape }}">
+      Remove box
+    </button>
+  </div>
+</article>
